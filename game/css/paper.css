@@ -1,17 +1,27 @@
 .paper {
-  width: min(1080px, 100%); padding: 26px 40px 30px; background: #f3ead3; color: #221c14; text-align: center;
+  width: min(1080px, 100%); padding: 18px 40px 22px; background: #f3ead3; color: #221c14; text-align: center;
   font-family: Georgia, "Times New Roman", serif; box-shadow: 0 18px 60px #000a; transform: rotate(-.6deg);
 }
 .masthead { border-bottom: 5px double #221c14; padding-bottom: 8px; }
 .masthead h1 { font-size: 58px; line-height: 1.05; }
 .masthead p { font-style: italic; }
-.splash { font: 900 50px/1.1 Georgia, serif; margin: 18px 0 8px; }
-.byline { font-size: 21px; margin-bottom: 18px; }
+.splash { font: 900 50px/1.1 Georgia, serif; margin: 10px 0 4px; }
+.byline { font-size: 21px; margin-bottom: 12px; }
 .stories { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 22px; margin-bottom: 22px; }
-.story { grid-column: span 2; border-top: 2px solid #221c14; padding-top: 10px; text-align: left; }
+.story { grid-column: span 2; text-align: left; }
 .story h3 { font-size: 25px; line-height: 1.15; }
-.was-now { margin-top: 6px; font-size: 18px; color: #6b5c45; } .was-now b { color: #b3202a; }
 .story:nth-last-child(2):nth-child(3n + 1), .story:last-child:nth-child(3n + 2) { grid-column: span 3; }
-.haul { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
-.haul span { padding: 4px 14px; background: #221c14; color: #ffd166; font: 900 24px "Arial Black", sans-serif; }
-@media (max-width: 900px) { .paper { padding: 18px; } .stories .story.story { grid-column: span 6; } .masthead h1 { font-size: 38px; } .splash { font-size: 32px; } .haul { flex-wrap: wrap; } }
+.sign-photo { display: flex; justify-content: center; align-items: center; background: #0d0a1e; border: 3px solid #221c14; }
+.sign-photo .bulb { min-width: 0; padding: 0 1px; border-radius: 3px; font-size: 38px; text-shadow: 0 0 4px var(--neon), 0 0 12px var(--neon), 0 0 22px var(--neon); }
+.sign-photo .bulb.gone { -webkit-text-stroke: 1.5px #c9c2ff; text-shadow: none; }
+.story .sign-photo { padding: 14px 4px; margin-bottom: 8px; }
+.front-columns { display: grid; grid-template-columns: 270px 1fr; gap: 28px; margin-bottom: 20px; }
+.wanted { padding: 12px; border: 5px double #221c14; background: #e6d3a3; }
+.wanted-title { display: block; font: 900 46px/1 "Arial Black", sans-serif; }
+.wanted .thief { width: 200px; margin: 10px auto 6px; }
+.wanted p { font-style: italic; } .wanted-rank { font-size: 25px; line-height: 1.1; color: #b3202a; }
+.robberies { display: grid; }
+.robbery { display: grid; grid-template-columns: 130px 1fr 214px; gap: 14px; align-items: center; border-top: 2px solid #221c14; padding: 5px 0; text-align: left; }
+.robbery h3 { font-size: 22px; line-height: 1.15; } .robbery .sign-photo .bulb { font-size: 29px; }
+.haul { padding: 4px 0; background: #221c14; color: #ffd166; text-align: center; font: 900 21px "Arial Black", sans-serif; }
+@media (max-width: 900px) { .paper { padding: 18px; } .stories .story.story { grid-column: span 6; } .masthead h1 { font-size: 38px; } .splash { font-size: 32px; } .front-columns, .robbery { grid-template-columns: 1fr; } }

@@ -7,6 +7,8 @@ body {
     linear-gradient(#0b0a24, #1c1640 60%, #2c1d4d);
   background-attachment: fixed;
 }
+/* The sleeping town behind the morning paper; behind text it would only distract. */
+body:has(.paper)::before { content: ""; position: fixed; inset: auto 0 0; height: 300px; z-index: -1; background: url(../art/skyline.svg) repeat-x bottom; }
 #stage { min-height: 100%; display: grid; place-items: center; padding: 14px; }
 .sr-only { position: fixed; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -40,7 +42,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   text-shadow: 0 0 6px var(--neon), 0 0 18px var(--neon), 0 0 38px var(--neon); transition: transform .12s;
 }
 button.bulb:hover { transform: translateY(-5px); }
-.bulb.gone { color: transparent; text-shadow: none; -webkit-text-stroke: 2px #6a6390; background: repeating-linear-gradient(45deg, #1d1838 0 6px, transparent 6px 12px); }
+.bulb.gone { color: transparent; text-shadow: none; -webkit-text-stroke: 2px #a39be0; background: repeating-linear-gradient(45deg, #1d1838 0 6px, transparent 6px 12px); }
 /* A striped awning in the shop's own neon colour. */
 .awning {
   height: 24px; background: repeating-linear-gradient(90deg, var(--neon) 0 26px, #f4efe2 26px 52px);

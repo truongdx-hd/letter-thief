@@ -1,13 +1,28 @@
 import { el } from './dom.js';
+import { isStolen } from './heist-rules.js';
+import { drawThief } from './thief-portrait.js';
 
 // The newspaper: a short edition after each night, the full front page at the end.
 export function headlinesOf(heist, reads) {
-  return heist.night.signs.map((sign, i) => ({ was: sign.word, now: reads[i], text: sign.reads[reads[i]] }))
+  return heist.night.signs.map((sign, i) => ({
+    was: sign.word, now: reads[i], text: sign.reads[reads[i]], color: sign.color,
+    letters: [...sign.word].map((char, letter) => ({ char, gone: isStolen(heist, i, letter) })),
+  }))
     .filter((h) => h.text);
 }
 
-function headline({ was, now, text }, tag = 'h3') {
-  return el('article.story', {}, el(tag, {}, text), el('p.was-now', {}, el('s', {}, was), ' → ', el('b', {}, now)));
+// A press photo of the robbed sign, exactly as the player left it.
+function signPhoto({ was, now, letters, color }) {
+  return el(`div.sign-photo.neon-${color}`, { role: 'img', 'aria-label': `The ${was} sign now reads ${now}` },
+    letters.map(({ char, gone }) => el(gone ? 'span.bulb.gone' : 'span.bulb', {}, char)));
+}
+
+function story(news) {
+  return el('article.story', {}, signPhoto(news), el('h3', {}, news.text));
+}
+
+function wantedPoster(rank) {
+  return el('aside.wanted', {}, el('b.wanted-title', {}, 'WANTED'), drawThief(), el('p', {}, 'for being'), el('b.wanted-rank', {}, rank));
 }
 
 function masthead(line) {
@@ -19,7 +34,7 @@ export function renderMorningEdition(result, onNext, nextLabel) {
     masthead(`${result.street} edition · All the news that still has its letters`),
     el('h2.splash', {}, `${result.loot} stolen from ${result.street}`),
     el('p.byline', {}, `The thief left only real words behind. ${alarmText(result.alarms)} ${hintText(result.hints)}`),
-    el('div.stories', {}, result.headlines.map((h) => headline(h))),
+    el('div.stories', {}, result.headlines.map(story)),
     el('button.big-button', { onclick: onNext, 'data-primary': true }, nextLabel));
 }
 
@@ -29,9 +44,13 @@ export function renderFrontPage(results, onAgain) {
   return el('section.paper.front-page', {},
     masthead('Final edition · All the news that still has its letters'),
     el('h2.splash', {}, 'Letter Thief gets away with DIAMOND'),
-    el('p.byline', {}, `Five streets robbed. ${alarmText(alarms)} ${hintText(hints)} Police call the suspect `, el('b', {}, thiefRank(alarms + hints)), '.'),
-    el('div.haul', {}, results.map((r) => el('span', {}, r.loot))),
-    el('div.stories', {}, results.map((r) => headline(r.headlines[r.headlines.length - 1]))),
+    el('p.byline', {}, `Five streets robbed. ${alarmText(alarms)} ${hintText(hints)}`),
+    el('div.front-columns', {},
+      wantedPoster(thiefRank(alarms + hints)),
+      el('div.robberies', {}, results.map((r) => el('article.robbery', {},
+        el('span.haul', {}, r.loot),
+        el('h3', {}, r.headlines[r.headlines.length - 1].text),
+        signPhoto(r.headlines[r.headlines.length - 1]))))),
     el('button.big-button', { onclick: onAgain, 'data-primary': true }, 'Rob the town again'));
 }
 
