@@ -35,7 +35,9 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .shop { grid-column: span 2; border-radius: 12px 12px 0 0; overflow: hidden; border: 3px solid #3d3566; background: #17122f; }
 .shops-4 .shop { grid-column: span 3; }
 .shops-5 .shop:nth-child(n + 4) { grid-column: span 3; }
-.sign { display: flex; justify-content: center; gap: 2px; padding: 24px 6px; background: #0d0a1e; min-height: 150px; align-items: center; }
+.sign { display: flex; justify-content: center; gap: 2px; padding: 24px 6px; min-height: 150px; align-items: center;
+  /* A brick wall lit by the sign's own neon, dark behind the letters. */
+  background: radial-gradient(ellipse 46% 40% at 50% 50%, #0d0a1ee6 60%, transparent), radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--neon) 42%, transparent), transparent 75%), url(../art/bricks.svg); }
 .bulb {
   border: 0; background: none; padding: 0 2px; min-width: 42px; text-align: center; border-radius: 8px;
   font: 900 64px/1.2 "Arial Black", Impact, sans-serif; color: #fff;
@@ -61,6 +63,8 @@ button.bulb:hover { transform: translateY(-5px); }
 .shop.untested { border-color: var(--gold); } .shop.untested .reading b { color: var(--gold); }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
+/* The pavement the thief runs along. */
+.getaway-bar { padding: 8px 16px; border-top: 8px solid #57508a; border-radius: 0 0 12px 12px; background: repeating-linear-gradient(90deg, #0003 0 3px, transparent 3px 155px), #2f2857; }
 .message { flex: 1; font-size: 23px; }
 .small-button { padding: 10px 14px; border-radius: 8px; border: 2px solid #6a6390; background: #221b45; }
 .big-button { padding: 12px 26px; border-radius: 10px; border: 0; background: #6a6390; font-size: 24px; font-weight: 800; }
