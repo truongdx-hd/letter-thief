@@ -1,0 +1,84 @@
+* { box-sizing: border-box; margin: 0; }
+:root { --ink: #f4efe2; --dim: #a7a3c4; --good: #6dffa8; --bad: #ff5a5a; --gold: #ffd166; }
+html, body { height: 100%; }
+body {
+  color: var(--ink); font: 18px/1.4 "Trebuchet MS", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 84% 6%, #fff6d6 0 24px, #fff6d62b 26px, transparent 100px),
+    linear-gradient(#0b0a24, #1c1640 60%, #2c1d4d);
+  background-attachment: fixed;
+}
+#stage { min-height: 100%; display: grid; place-items: center; padding: 14px; }
+.sr-only { position: fixed; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.neon-gold { --neon: #ffc94d; } .neon-cyan { --neon: #4de3ff; } .neon-pink { --neon: #ff6fb5; }
+.neon-lime { --neon: #a6ff5c; } .neon-violet { --neon: #c49bff; }
+
+.street { width: min(1240px, 100%); display: grid; gap: 14px; }
+.loot-bar, .getaway-bar { display: flex; align-items: center; gap: 16px; }
+.loot-bar { justify-content: space-between; }
+.night-name { display: grid; } .night-name b { font-size: 28px; } .night-name span, .alarms span { color: var(--dim); }
+.loot { display: flex; align-items: center; gap: 8px; }
+.loot-label { font-size: 26px; margin-right: 8px; }
+.slot {
+  width: 58px; height: 66px; display: grid; place-items: center; border-radius: 8px;
+  border: 3px dashed #7d78a8; color: #8f8abb; font-size: 40px; font-weight: 900;
+}
+.slot.filled { border: 3px solid var(--gold); background: var(--gold); color: #2a1b00; box-shadow: 0 0 22px #ffd16688; }
+.alarms { text-align: center; }
+.siren { display: inline-block; width: 26px; height: 22px; margin: 0 3px; border-radius: 13px 13px 3px 3px; background: #443d6b; }
+.siren.on { background: var(--bad); box-shadow: 0 0 18px var(--bad); }
+
+.shops { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.shop { grid-column: span 2; border-radius: 12px 12px 0 0; overflow: hidden; border: 3px solid #3d3566; background: #17122f; }
+.shops-4 .shop { grid-column: span 3; }
+.shops-5 .shop:nth-child(n + 4) { grid-column: span 3; }
+.sign { display: flex; justify-content: center; gap: 2px; padding: 24px 6px; background: #0d0a1e; min-height: 150px; align-items: center; }
+.bulb {
+  border: 0; background: none; padding: 0 2px; min-width: 42px; text-align: center; border-radius: 8px;
+  font: 900 64px/1.2 "Arial Black", Impact, sans-serif; color: #fff;
+  text-shadow: 0 0 6px var(--neon), 0 0 18px var(--neon), 0 0 38px var(--neon); transition: transform .12s;
+}
+button.bulb:hover { transform: translateY(-5px); }
+.bulb.gone { color: transparent; text-shadow: none; -webkit-text-stroke: 2px #6a6390; background: repeating-linear-gradient(45deg, #1d1838 0 6px, transparent 6px 12px); }
+/* A striped awning in the shop's own neon colour. */
+.awning {
+  height: 24px; background: repeating-linear-gradient(90deg, var(--neon) 0 26px, #f4efe2 26px 52px);
+  border-bottom: 4px solid #0006; filter: brightness(.72);
+}
+.rule-strip { text-align: center; font-size: 22px; white-space: pre-wrap; } .rule-strip b { color: var(--gold); }
+.thief { width: 104px; flex: none; } .thief svg { display: block; width: 100%; }
+.how-to .thief { width: 120px; margin-bottom: -12px; }
+.shop-front { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; min-height: 66px; background: #2a2350; }
+.shop-name { color: #d3cdf0; }
+.reading { display: grid; text-align: right; line-height: 1.1; }
+.reading small { color: var(--dim); font-size: 15px; } .reading b { font-size: 28px; letter-spacing: 1px; }
+.shop.good { border-color: var(--good); } .shop.good .reading * { color: var(--good); }
+.shop.bad { border-color: var(--bad); animation: shake .35s; } .shop.bad .reading * { color: #ff8a8a; }
+.shop.bad .shop-front { background: #4b1730; }
+.shop.untested { border-color: var(--gold); } .shop.untested .reading b { color: var(--gold); }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.message { flex: 1; font-size: 23px; }
+.small-button { padding: 10px 14px; border-radius: 8px; border: 2px solid #6a6390; background: #221b45; }
+.big-button { padding: 12px 26px; border-radius: 10px; border: 0; background: #6a6390; font-size: 24px; font-weight: 800; }
+.big-button.ready, .how-to .big-button, .paper .big-button { background: var(--gold); color: #2a1b00; }
+
+.how-to { width: min(1120px, 100%); text-align: center; display: grid; gap: 16px; justify-items: center; }
+.title { font: 900 72px/1 "Arial Black", Impact, sans-serif; }
+.title-neon { color: #fff; text-shadow: 0 0 8px #ff6fb5, 0 0 30px #ff6fb5; }
+.title-dead { color: transparent; text-shadow: none; -webkit-text-stroke: 2px #8f8abb; }
+.tagline { font-size: 27px; color: var(--gold); }
+.examples { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: 100%; }
+.example { border: 3px solid; border-radius: 12px; padding: 12px; background: #120e29; }
+.example.good { border-color: var(--good); } .example.bad { border-color: var(--bad); }
+.example-reads { font-size: 34px; font-weight: 900; } .good .example-reads { color: var(--good); } .bad .example-reads { color: #ff8a8a; }
+.example p { font-size: 20px; }
+.rules { text-align: left; font-size: 23px; display: grid; gap: 6px; padding-left: 30px; } .rules b { color: var(--gold); }
+.controls { color: #d3cdf0; white-space: pre-wrap; }
+kbd { font: inherit; padding: 2px 8px; border: 2px solid #6a6390; border-radius: 6px; background: #221b45; }
+@media (max-width: 900px) {
+  .shops .shop, .shops-5 .shop:nth-child(n + 4) { grid-column: span 6; }
+  .loot-bar, .getaway-bar { flex-wrap: wrap; padding-right: 0; } .examples { grid-template-columns: 1fr; } .title { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
