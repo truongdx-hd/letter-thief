@@ -37,7 +37,7 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .shops-5 .shop:nth-child(n + 4) { grid-column: span 3; }
 .sign { display: flex; justify-content: center; gap: 2px; padding: 24px 6px; min-height: 150px; align-items: center;
   /* A brick wall lit by the sign's own neon, dark behind the letters. */
-  background: radial-gradient(ellipse 46% 40% at 50% 50%, #0d0a1ee6 60%, transparent), radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--neon) 42%, transparent), transparent 75%), url(../art/bricks.svg); }
+  background: radial-gradient(ellipse 52% 46% at 50% 50%, #0d0a1ef2 62%, transparent), radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--neon) 42%, transparent), transparent 75%), url(../art/bricks.svg); }
 .bulb {
   border: 0; background: none; padding: 0 2px; min-width: 42px; text-align: center; border-radius: 8px;
   font: 900 64px/1.2 "Arial Black", Impact, sans-serif; color: #fff;
