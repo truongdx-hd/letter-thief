@@ -10,7 +10,9 @@
 
 Click a letter, or use the arrow keys and Space, to steal it or put it back. Enter makes the getaway, H asks for a tip-off, R shows the rules, M mutes.
 
-`game/src/nights.js` holds the puzzles and `game/src/heist-rules.js` the rules. `node --test tests/nights.test.mjs` proves every night can be solved, and `node tools/play-and-capture.mjs` plays the whole game in a browser and takes the screenshots.
+Every heist has a take: $100 a letter, $150 more for each extra letter lifted off the same sign, $50 for each sign left alone, minus $100 an alarm and $50 a tip-off. The street shows the best take it allows.
+
+`game/src/nights.js` holds the puzzles, `game/src/heist-rules.js` the rules and `game/src/heist-take.js` the scoring. `node --test tests/nights.test.mjs` proves every night can be solved, and `node tools/play-and-capture.mjs` plays the whole game in a browser and takes the screenshots.
 
 ## Run it
 
