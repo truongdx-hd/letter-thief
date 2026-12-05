@@ -73,3 +73,14 @@ test('three alarms and you are caught', () => {
   assert.equal(rules.tryGetaway(heist).kind, 'alarm');
   assert.equal(rules.tryGetaway(heist).kind, 'caught');
 });
+
+test('the take: big lifts, quiet signs, penalties and the best of each street', async () => {
+  const { bestTake, liveTake } = await import('../game/src/heist-take.js');
+  assert.equal(bestTake(NIGHTS[0]), 350);
+  assert.equal(bestTake(NIGHTS[4]), 850);
+  const heist = rules.startHeist(NIGHTS[0]);
+  assert.equal(liveTake(heist, 0, 0), 0);
+  rules.toggleLetter(heist, 0, 2);
+  assert.equal(liveTake(heist, 0, 0), 250);
+  assert.equal(liveTake(heist, 9, 0), 0);
+});

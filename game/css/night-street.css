@@ -27,6 +27,11 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   border: 3px dashed #7d78a8; color: #8f8abb; font-size: 40px; font-weight: 900;
 }
 .slot.filled { border: 3px solid var(--gold); background: var(--gold); color: #2a1b00; box-shadow: 0 0 22px #ffd16688; }
+.slot.filled[class*="neon-"] { border: 5px solid var(--neon); box-shadow: 0 0 24px var(--neon); }
+.take { display: grid; text-align: center; line-height: 1.1; min-width: 100px; }
+.take span { color: var(--dim); } .take b { font-size: 30px; color: var(--gold); } .take small { font-size: 16px; color: #d3cdf0; }
+/* No moon over the street: the take sits where it would hang. */
+body:has(.street) { background: linear-gradient(#0b0a24, #1c1640 60%, #2c1d4d); }
 .alarms { text-align: center; }
 .siren { display: inline-block; width: 26px; height: 22px; margin: 0 3px; border-radius: 13px 13px 3px 3px; background: #443d6b; }
 .siren.on { background: var(--bad); box-shadow: 0 0 18px var(--bad); }

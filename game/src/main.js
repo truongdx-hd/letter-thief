@@ -1,5 +1,6 @@
 import { NIGHTS } from './nights.js';
 import { fillLootSlots, signReads, startHeist, takeHint, toggleLetter, tryGetaway } from './heist-rules.js';
+import { PAY, bestTake, liveTake, takeOf } from './heist-take.js';
 import { renderStreet } from './street-view.js';
 import { headlinesOf, renderCaught, renderFrontPage, renderMorningEdition } from './morning-paper.js';
 import { renderHowToPlay } from './how-to-play.js';
@@ -27,7 +28,9 @@ function showRules(label = 'Back to the street') {
 function drawStreet() {
   const { sign = 0, letter = 0 } = document.activeElement?.dataset ?? {};
   onStreet = true;
-  stage.replaceChildren(renderStreet(heist, nightIndex + 1, NIGHTS.length, message, {
+  const { alarms, hints } = slipsTonight();
+  const score = { take: liveTake(heist, alarms, hints), best: bestTake(heist.night) };
+  stage.replaceChildren(renderStreet(heist, nightIndex + 1, NIGHTS.length, score, message, {
     onLetter: stealOrReturn, onGetaway: getaway, onHint: tipOff, onRules: () => showRules(),
   }));
   focusLetter(Number(sign), Number(letter));
@@ -46,8 +49,12 @@ function beginNight(index) {
   message = heist.night.brief;
 }
 
+function slipsTonight() {
+  return { alarms: earlierTries.alarms + heist.alarms, hints: earlierTries.hints + heist.hints };
+}
+
 function retryNight() {
-  const slips = { alarms: earlierTries.alarms + heist.alarms, hints: earlierTries.hints + heist.hints };
+  const slips = slipsTonight();
   beginNight(nightIndex);
   earlierTries = slips;
   drawStreet();
@@ -57,8 +64,10 @@ function stealOrReturn(sign, letter) {
   const { kind, char } = toggleLetter(heist, sign, letter);
   const { loot, signs } = heist.night;
   play(kind === 'useless' || kind === 'enough' ? 'refused' : kind);
+  const lifted = signs[sign].word.length - signReads(heist, sign).length;
+  const bigLift = lifted > 1 ? ` Big lift: +$${PAY.bigLift} if it holds.` : '';
   say({
-    stolen: `You pocket the ${char}. ${signs[sign].word} now reads ${signReads(heist, sign)}.`,
+    stolen: `You pocket the ${char}. ${signs[sign].word} now reads ${signReads(heist, sign)}.${bigLift}`,
     returned: `You screw the ${char} back in.`,
     useless: `There is no ${char} in ${loot}. Leave it.`,
     enough: `You already have every ${char} you need. Put one back first.`,
@@ -87,10 +96,11 @@ function getaway() {
 function publishMorning() {
   const reads = heist.night.signs.map((_, i) => signReads(heist, i));
   const { street, loot } = heist.night;
+  const { alarms, hints } = slipsTonight();
   results.push({
-    street, loot,
-    alarms: earlierTries.alarms + heist.alarms,
-    hints: earlierTries.hints + heist.hints,
+    street, loot, alarms, hints,
+    take: takeOf(heist.night, reads, alarms, hints),
+    best: bestTake(heist.night),
     headlines: headlinesOf(heist, reads),
   });
   const last = nightIndex === NIGHTS.length - 1;

@@ -33,7 +33,9 @@ export function renderMorningEdition(result, onNext, nextLabel) {
   return el('section.paper', {},
     masthead(`${result.street} edition · All the news that still has its letters`),
     el('h2.splash', {}, `${result.loot} stolen from ${result.street}`),
-    el('p.byline', {}, `The thief left only real words behind. ${alarmText(result.alarms)} ${hintText(result.hints)}`),
+    el('p.byline', {}, `${alarmText(result.alarms)} ${hintText(result.hints)} `,
+      el('b', {}, `Take: $${result.take} of a possible $${result.best}.`),
+      result.take === result.best ? el('span.clean-job', {}, 'CLEAN JOB') : null),
     el('div.stories', {}, result.headlines.map(story)),
     el('button.big-button', { onclick: onNext, 'data-primary': true }, nextLabel));
 }
@@ -41,14 +43,16 @@ export function renderMorningEdition(result, onNext, nextLabel) {
 export function renderFrontPage(results, onAgain) {
   const alarms = results.reduce((sum, r) => sum + r.alarms, 0);
   const hints = results.reduce((sum, r) => sum + r.hints, 0);
+  const take = results.reduce((sum, r) => sum + r.take, 0);
+  const best = results.reduce((sum, r) => sum + r.best, 0);
   return el('section.paper.front-page', {},
     masthead('Final edition · All the news that still has its letters'),
     el('h2.splash', {}, 'Letter Thief gets away with DIAMOND'),
-    el('p.byline', {}, `Five streets robbed. ${alarmText(alarms)} ${hintText(hints)}`),
+    el('p.byline', {}, `${alarmText(alarms)} ${hintText(hints)} `, el('b', {}, `Total take: $${take} of $${best}.`)),
     el('div.front-columns', {},
       wantedPoster(thiefRank(alarms + hints)),
       el('div.robberies', {}, results.map((r) => el('article.robbery', {},
-        el('span.haul', {}, r.loot),
+        el('span.haul', {}, r.loot, el('small', {}, `$${r.take} of $${r.best}`)),
         el('h3', {}, r.headlines[r.headlines.length - 1].text),
         signPhoto(r.headlines[r.headlines.length - 1]))))),
     el('button.big-button', { onclick: onAgain, 'data-primary': true }, 'Rob the town again'));

@@ -7,6 +7,8 @@
 .masthead p { font-style: italic; }
 .splash { font: 900 50px/1.1 Georgia, serif; margin: 10px 0 4px; }
 .byline { font-size: 21px; margin-bottom: 12px; }
+.clean-job { display: inline-block; margin-left: 12px; padding: 0 10px; border: 4px double #b3202a; color: #b3202a; font: 900 20px "Arial Black", sans-serif; transform: rotate(-4deg); }
+.haul small { display: block; font: 700 15px Georgia, serif; color: #f4efe2; }
 .stories { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 22px; margin-bottom: 22px; }
 .story { grid-column: span 2; text-align: left; }
 .story h3 { font-size: 25px; line-height: 1.15; }

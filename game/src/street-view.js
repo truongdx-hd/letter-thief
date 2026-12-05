@@ -3,21 +3,23 @@ import { drawThief } from './thief-portrait.js';
 import { MAX_ALARMS, fillLootSlots, isStolen, knownVerdict, lootIsComplete, signIsTouched, signReads } from './heist-rules.js';
 
 // Draws the street during a heist: loot slots, shop signs, what each now reads.
-export function renderStreet(heist, nightNumber, nightCount, message, actions) {
+export function renderStreet(heist, nightNumber, nightCount, score, message, actions) {
   return el('section.street', {},
-    renderLootBar(heist, nightNumber, nightCount),
+    renderLootBar(heist, nightNumber, nightCount, score),
     renderRuleStrip(),
     el(`div.shops.shops-${heist.night.signs.length}`, {}, heist.night.signs.map((_, i) => renderShop(heist, i, actions.onLetter))),
     renderGetawayBar(heist, message, actions));
 }
 
-function renderLootBar(heist, nightNumber, nightCount) {
+function renderLootBar(heist, nightNumber, nightCount, score) {
   const slots = fillLootSlots(heist);
   return el('header.loot-bar', {},
     el('div.night-name', {}, el('b', {}, 'The Letter Thief'), el('span', {}, `Night ${nightNumber} of ${nightCount}: ${heist.night.street}`)),
     el('div.loot', {},
       el('span.loot-label', {}, 'Steal a'),
-      [...heist.night.loot].map((char, i) => el(slots[i] ? 'span.slot.filled' : 'span.slot', {}, char))),
+      // A filled slot wears the neon of the sign its letter came from.
+      [...heist.night.loot].map((char, i) => el(slots[i] ? `span.slot.filled.neon-${heist.night.signs[slots[i].sign].color}` : 'span.slot', {}, char))),
+    el('div.take', {}, el('span', {}, 'Take'), el('b', {}, `$${score.take}`), el('small', {}, `best $${score.best}`)),
     el('div.alarms', { 'aria-label': `${heist.alarms} of ${MAX_ALARMS} alarms` },
       el('span', {}, 'Alarms'),
       el('div', {}, Array.from({ length: MAX_ALARMS }, (_, i) => el(i < heist.alarms ? 'i.siren.on' : 'i.siren')))));
@@ -25,7 +27,7 @@ function renderLootBar(heist, nightNumber, nightCount) {
 
 function renderRuleStrip() {
   return el('p.rule-strip', {},
-    el('b', {}, 'Stolen letters'), ' spell the loot.  ', el('b', {}, 'Letters left behind'), ' must still read as a real word.');
+    el('b', {}, 'Click a letter'), ' to steal it.  ', el('b', {}, 'Stolen letters'), ' spell the loot.  ', el('b', {}, 'Letters left behind'), ' must still read as a real word.');
 }
 
 function renderShop(heist, sign, onLetter) {
