@@ -106,6 +106,7 @@ try {
 
   // Night 4
   await steal([0, 3], [0, 4], [1, 3], [2, 1], [3, 0]);
+  await shoot('3-loot-bagged.jpg');
   await click('.big-button');
   assert.match(await text(), /PIANO stolen/);
   await click('.big-button');
@@ -118,7 +119,6 @@ try {
   await steal([1, 1], [3, 3]);
   await click('.big-button');
   assert.match(await text(), /DIAMOND stolen/);
-  await shoot('3-morning-after.jpg');
   await click('.big-button');
   assert.match(await text(), /Letter Thief gets away/);
   assert.match(await text(), /4 alarms rang\. One tip-off/);
