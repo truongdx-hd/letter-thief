@@ -114,7 +114,11 @@ try {
   await steal([0, 0], [1, 1], [1, 4], [2, 3], [3, 4], [4, 3], [5, 2]);
   await click('.big-button');
   assert.match(await text(), /ALARM! Nobody sells WAGOS/);
+  // Take the A again and photograph it mid-flight, frozen so every run gets the same frame.
+  await steal([5, 2], [5, 2]);
+  await js('document.getAnimations().forEach((a) => { a.pause(); a.currentTime = 500; })');
   await shoot('1-heist.jpg');
+  await js('document.getAnimations().forEach((a) => a.finish())');
   await steal([1, 1], [3, 3]);
   await click('.big-button');
   assert.match(await text(), /DIAMOND stolen/);

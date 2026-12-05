@@ -63,6 +63,16 @@ button.bulb:hover { transform: translateY(-5px); }
 .shop.untested { border-color: var(--gold); } .shop.untested .reading b { color: var(--gold); }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
+/* A stolen letter in flight, carried by the thief, with its after-images. */
+.swing { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 2; pointer-events: none; }
+.swing b { position: absolute; left: -33px; top: -37px; width: 66px; height: 74px; display: grid; place-items: center; border-radius: 10px;
+  background: var(--gold); color: #2a1b00; font: 900 48px/1 "Arial Black", Impact, sans-serif; transform: rotate(-12deg); box-shadow: 0 0 34px var(--gold); }
+.swing .thief { position: absolute; left: 6px; top: -62px; width: 150px; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 8px 10px #000); }
+.ghost-1 b { opacity: .75; scale: .85; } .ghost-2 b { opacity: .58; scale: .7; } .ghost-3 b { opacity: .42; scale: .56; } .ghost-4 b { opacity: .28; scale: .44; }
+
+/* While the thief is up on the signs, the pavement is empty. */
+body:has(.swing) .getaway-bar .thief { visibility: hidden; }
+
 /* The pavement the thief runs along. */
 .getaway-bar { padding: 8px 16px; border-top: 8px solid #57508a; border-radius: 0 0 12px 12px; background: #2f2857; }
 .message { flex: 1; font-size: 23px; }

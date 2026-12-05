@@ -3,6 +3,7 @@ import { fillLootSlots, signReads, startHeist, takeHint, toggleLetter, tryGetawa
 import { renderStreet } from './street-view.js';
 import { headlinesOf, renderCaught, renderFrontPage, renderMorningEdition } from './morning-paper.js';
 import { renderHowToPlay } from './how-to-play.js';
+import { swingToLoot } from './getaway-swing.js';
 import { play, toggleMute } from './neon-sounds.js';
 
 const stage = document.getElementById('stage');
@@ -15,6 +16,7 @@ let message = '';
 let onStreet = false;
 
 function show(screen) {
+  document.querySelectorAll('.swing').forEach((node) => node.remove());
   onStreet = false;
   stage.replaceChildren(screen);
   stage.querySelector('[data-primary]')?.focus({ preventScroll: true });
@@ -54,6 +56,7 @@ function retryNight() {
 }
 
 function stealOrReturn(sign, letter) {
+  document.querySelectorAll('.swing').forEach((node) => node.remove());
   const { kind, char } = toggleLetter(heist, sign, letter);
   const { loot, signs } = heist.night;
   play(kind === 'useless' || kind === 'enough' ? 'refused' : kind);
@@ -63,6 +66,7 @@ function stealOrReturn(sign, letter) {
     useless: `There is no ${char} in ${loot}. Leave it.`,
     enough: `You already have every ${char} you need. Put one back first.`,
   }[kind]);
+  if (kind === 'stolen') swingToLoot(stage, sign, letter, char);
 }
 
 function getaway() {
