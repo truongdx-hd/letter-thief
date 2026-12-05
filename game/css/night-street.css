@@ -64,7 +64,7 @@ button.bulb:hover { transform: translateY(-5px); }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
 /* The pavement the thief runs along. */
-.getaway-bar { padding: 8px 16px; border-top: 8px solid #57508a; border-radius: 0 0 12px 12px; background: repeating-linear-gradient(90deg, #0003 0 3px, transparent 3px 155px), #2f2857; }
+.getaway-bar { padding: 8px 16px; border-top: 8px solid #57508a; border-radius: 0 0 12px 12px; background: #2f2857; }
 .message { flex: 1; font-size: 23px; }
 .small-button { padding: 10px 14px; border-radius: 8px; border: 2px solid #6a6390; background: #221b45; }
 .big-button { padding: 12px 26px; border-radius: 10px; border: 0; background: #6a6390; font-size: 24px; font-weight: 800; }
